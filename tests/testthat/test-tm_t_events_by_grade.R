@@ -151,3 +151,44 @@ testthat::test_that("template_events_col_by_grade without dropping arm levels op
   res <- testthat::expect_silent(result)
   testthat::expect_snapshot(res)
 })
+
+testthat::test_that("template_events_col_by_grade uses factor grade labels rather than level indices", {
+  adsl <- data.frame(
+    USUBJID = c("S1", "S2", "S3", "S4"),
+    ACTARM = factor(c("A", "A", "A", "A")),
+    stringsAsFactors = FALSE
+  )
+  adae <- data.frame(
+    USUBJID = c("S1", "S2", "S3", "S4"),
+    ACTARM = factor(c("A", "A", "A", "A")),
+    AEBODSYS = factor(c("SOC1", "SOC1", "SOC1", "SOC1")),
+    AEDECOD = factor(c("Term1", "Term1", "Term1", "Term1")),
+    AETOXGR = factor(c("1", "2", "4", "5"), levels = c("", "1", "2", "3", "4", "5"))
+  )
+  attr(adae$AEBODSYS, "label") <- "SOC"
+  attr(adae$AEDECOD, "label") <- "Term"
+
+  exprs <- template_events_col_by_grade(
+    dataname = "adae",
+    parentname = "adsl",
+    arm_var = "ACTARM",
+    hlt = "AEBODSYS",
+    llt = "AEDECOD",
+    grade = "AETOXGR",
+    add_total = FALSE,
+    prune_freq = 0
+  )
+
+  eval_env <- new.env(parent = globalenv())
+  eval_env$adsl <- adsl
+  eval_env$adae <- adae
+  withr::with_options(
+    opts_partial_match_old,
+    suppressMessages(for (expr in exprs) eval(expr, envir = eval_env))
+  )
+
+  testthat::expect_equal(as.character(eval_env$anl$MAXAETOXGR), c("1", "2", "4", "5"))
+  mat <- rtables::matrix_form(eval_env$pruned_and_sorted_result)$strings
+  term_row <- mat[nrow(mat), ]
+  testthat::expect_equal(unname(term_row[2:5]), c("100", "50", "25", "25"))
+})

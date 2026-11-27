@@ -481,7 +481,7 @@ template_events_col_by_grade <- function(dataname,
   data_pipe <- add_expr(
     data_pipe,
     substitute(
-      expr = dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(grade)))),
+      expr = dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(as.character(grade))))),
       env = list(grade = as.name(grade))
     )
   )

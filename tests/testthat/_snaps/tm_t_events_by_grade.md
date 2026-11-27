@@ -234,7 +234,7 @@
                   "4", "5"), `Grade 1-2 (%)` = c("1", "2"), `Grade 3-4 (%)` = c("3", 
                   "4"), `Grade 5 (%)` = "5")))
           anl <- anl %>% dplyr::group_by(USUBJID, ACTARM, AEBODSYS, 
-              AEDECOD) %>% dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(AETOXGR)))) %>% 
+              AEDECOD) %>% dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(as.character(AETOXGR))))) %>% 
               dplyr::ungroup() %>% tern::df_explicit_na(na_level = "<Missing>")
       }
       
@@ -300,7 +300,7 @@
                   "4", "5"), `Grade 1-2 (%)` = c("1", "2"), `Grade 3-4 (%)` = c("3", 
                   "4"), `Grade 5 (%)` = "5")))
           anl <- anl %>% dplyr::group_by(USUBJID, ACTARM, AEDECOD) %>% 
-              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(AETOXGR)))) %>% 
+              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(as.character(AETOXGR))))) %>% 
               dplyr::ungroup() %>% tern::df_explicit_na(na_level = "<Missing>")
       }
       
@@ -360,7 +360,7 @@
               "2", "3", "4", "5"), `Grade 1-2 (%)` = c("1", "2"), `Grade 3-4 (%)` = c("3", 
               "4"), `Grade 5 (%)` = "5")))
           anl <- anl %>% dplyr::group_by(USUBJID, ACTARM, AEDECOD) %>% 
-              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(AETOXGR)))) %>% 
+              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(as.character(AETOXGR))))) %>% 
               dplyr::ungroup() %>% tern::df_explicit_na(na_level = "<Missing>")
       }
       
@@ -418,7 +418,7 @@
               "2", "3", "4", "5"), `Grade 1-2 (%)` = c("1", "2"), `Grade 3-4 (%)` = c("3", 
               "4"), `Grade 5 (%)` = "5")))
           anl <- anl %>% dplyr::group_by(USUBJID, ACTARM, AEDECOD) %>% 
-              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(AETOXGR)))) %>% 
+              dplyr::summarize(MAXAETOXGR = factor(max(as.numeric(as.character(AETOXGR))))) %>% 
               dplyr::ungroup() %>% tern::df_explicit_na(na_level = "<Missing>")
       }
       
